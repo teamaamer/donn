@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --gold-dark: #a07840;
+  --black: #0a0a0a;
+  --white: #fafaf8;
+  --grey-soft: #f4f3f0;
+  --grey-mid: #e8e6e1;
+  --text-muted: #8a8680;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Product card responsive widths (flex children) */
+.product-card-width {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .product-card-width {
+    width: calc(50% - 18px); /* 2 per row, accounting for half the gap */
+  }
+}
+@media (min-width: 1024px) {
+  .product-card-width {
+    width: 260px; /* fixed width → 4 per row in 1280px container */
+  }
+}
