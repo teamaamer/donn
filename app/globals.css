@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* Tell Tailwind v4 where to scan for class names */
+@source "../app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+
+:root {
+  --gold: #c9a96e;
+  --gold-light: #e8d5a3;
+  --gold-dark: #a07840;
+  --black: #0a0a0a;
+  --white: #fafaf8;
+  --grey-soft: #f4f3f0;
+  --grey-mid: #e8e6e1;
+  --text-muted: #8a8680;
+}
+
+/* Let Tailwind preflight handle the base reset — only add what's missing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--black);
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Button base — cursor and font inherit already handled by Tailwind preflight */
+button {
+  cursor: pointer;
+}
+
+/* Footer social icon links */
+.footer-social {
+  display: flex;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 0.2s ease;
+}
+.footer-social:hover {
+  color: #c8a96a;
+}
+
+/* ProductStory explore button */
+.story-btn:hover {
+  background-color: var(--btn-bg-hover);
+  border-color: var(--btn-border-hover);
+}
+
+/* Back to Products link */
+.back-link {
+  color: rgba(0, 0, 0, 0.3);
+  transition: color 0.2s ease;
+}
+.back-link:hover {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+/* Add to Cart button — matches hero CTA style */
+.cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-family: var(--font-inter);
+  transition: background 0.22s ease, color 0.22s ease;
+}
+.cart-btn:hover {
+  background: var(--black);
+  color: var(--gold);
+}
+.cart-btn--added {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.cart-btn--added:hover {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* Product card responsive widths (flex children) */
+.product-card-width {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .product-card-width {
+    width: calc(50% - 18px);
+  }
+}
+@media (min-width: 1024px) {
+  .product-card-width {
+    width: 260px;
+  }
+}
