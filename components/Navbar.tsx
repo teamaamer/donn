@@ -6,15 +6,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag, X, Menu } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { lang, setLang, t } = useLanguage();
+  const { cart, openCart } = useCart();
 
   const navLinks = [
     { label: t("nav_home"), href: "/" },
     { label: t("nav_products"), href: "#products" },
-    { label: t("nav_cart"), href: "#" },
   ];
 
   return (
@@ -102,15 +103,38 @@ export default function Navbar() {
             {/* Cart icon */}
             <motion.button
               aria-label="Cart"
+              onClick={openCart}
               whileHover={{ scale: 1.1 }}
               transition={{ duration: 0.2 }}
-              style={{ display: "flex", alignItems: "center" }}
+              style={{ display: "flex", alignItems: "center", position: "relative", background: "none", border: "none", cursor: "pointer" }}
             >
               <ShoppingBag
                 size={24}
                 strokeWidth={1.6}
                 style={{ color: "rgba(255,255,255,0.85)" }}
               />
+              {cart && cart.totalQuantity > 0 && (
+                <span style={{
+                  position: "absolute",
+                  top: "-6px",
+                  right: "-8px",
+                  background: "#C8A96A",
+                  color: "#000",
+                  fontFamily: "var(--font-inter)",
+                  fontSize: "9px",
+                  fontWeight: 700,
+                  borderRadius: "100px",
+                  minWidth: "16px",
+                  height: "16px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "0 4px",
+                  lineHeight: 1,
+                }}>
+                  {cart.totalQuantity > 9 ? "9+" : cart.totalQuantity}
+                </span>
+              )}
             </motion.button>
 
             {/* EN / HE switcher */}
