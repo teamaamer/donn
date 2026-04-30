@@ -16,6 +16,7 @@ import type { Product } from "@/lib/products";
 import Navbar from "@/components/Navbar";
 import FrameScrubber from "@/components/FrameScrubber";
 import { useCart } from "@/context/CartContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const NAVBAR_H = 88;
 const GOLD = "var(--gold)";
@@ -176,6 +177,7 @@ function StatementSection({ product }: { product: Product }) {
 function BenefitsSection({ product }: { product: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-15% 0px", once: true });
+  const { t } = useLanguage();
 
   return (
     <div
@@ -196,7 +198,7 @@ function BenefitsSection({ product }: { product: Product }) {
         animate={{ opacity: isInView ? 1 : 0 }}
         transition={{ duration: 0.7 }}
       >
-        Key Benefits
+        {t("key_benefits")}
       </motion.p>
       <motion.h3
         style={{
@@ -209,7 +211,7 @@ function BenefitsSection({ product }: { product: Product }) {
         animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 24 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
       >
-        Why It Works
+        {t("why_it_works")}
       </motion.h3>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "24px", maxWidth: "560px" }}>
@@ -252,6 +254,7 @@ function ScrollVideoSection({ product }: { product: Product }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const isTextInView = useInView(textRef, { once: false });
+  const { t } = useLanguage();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -301,7 +304,7 @@ function ScrollVideoSection({ product }: { product: Product }) {
               animate={{ opacity: isTextInView ? 1 : 0 }}
               transition={{ duration: 0.7 }}
             >
-              How To Use
+              {t("how_to_use")}
             </motion.p>
             <motion.p
               style={{
@@ -327,6 +330,7 @@ function ScrollVideoSection({ product }: { product: Product }) {
 function HighlightsSection({ product }: { product: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-15% 0px", once: true });
+  const { t } = useLanguage();
 
   return (
     <div
@@ -346,7 +350,7 @@ function HighlightsSection({ product }: { product: Product }) {
         animate={{ opacity: isInView ? 1 : 0 }}
         transition={{ duration: 0.7 }}
       >
-        Product Details
+        {t("product_details")}
       </motion.p>
       <motion.h3
         style={{
@@ -359,7 +363,7 @@ function HighlightsSection({ product }: { product: Product }) {
         animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 20 }}
         transition={{ duration: 0.85, delay: 0.1 }}
       >
-        The Specs
+        {t("the_specs")}
       </motion.h3>
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", maxWidth: "480px" }}>
@@ -395,7 +399,7 @@ function HighlightsSection({ product }: { product: Product }) {
           transition={{ duration: 0.9, delay: 0.5 }}
         >
           <p className="text-[10px] tracking-[0.45em] uppercase mb-4 font-light" style={{ color: GOLD, fontFamily: "var(--font-inter)" }}>
-            How To Use
+            {t("how_to_use")}
           </p>
           <p
             className="text-sm font-light leading-relaxed"
@@ -405,6 +409,111 @@ function HighlightsSection({ product }: { product: Product }) {
           </p>
         </motion.div>
       )}
+    </div>
+  );
+}
+
+function HowToUseSection({ product }: { product: Product }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { margin: "-10% 0px", once: true });
+  const { t } = useLanguage();
+
+  const steps = product.usage
+    .split(/\.\s+/)
+    .map((s) => s.replace(/\.$/, "").trim())
+    .filter(Boolean);
+
+  return (
+    <div
+      ref={ref}
+      style={{
+        minHeight: "80vh",
+        background: "#0a0a0a",
+        padding: "100px 64px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: `radial-gradient(ellipse 55% 45% at 20% 50%, ${GOLD}09 0%, transparent 70%)` }}
+      />
+      <div className="relative z-10" style={{ maxWidth: "680px" }}>
+        <motion.p
+          className="text-[10px] tracking-[0.55em] uppercase mb-4 font-light"
+          style={{ color: GOLD, fontFamily: "var(--font-inter)" }}
+          animate={{ opacity: isInView ? 1 : 0 }}
+          transition={{ duration: 0.7 }}
+        >
+          {t("how_to_use")}
+        </motion.p>
+        <motion.h3
+          style={{
+            fontFamily: "var(--font-cormorant)",
+            fontSize: "clamp(1.8rem, 3vw, 3rem)",
+            fontWeight: 700,
+            color: "#fff",
+            marginBottom: "12px",
+            lineHeight: 1.1,
+          }}
+          animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 24 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+        >
+          {product.name}
+        </motion.h3>
+        <motion.p
+          className="text-sm font-light mb-14"
+          style={{ color: "rgba(255,255,255,0.3)", fontFamily: "var(--font-inter)" }}
+          animate={{ opacity: isInView ? 1 : 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+        >
+          {t("how_to_use_sub")}
+        </motion.p>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {steps.map((step, i) => (
+            <motion.div
+              key={i}
+              className="flex items-start gap-6"
+              style={{
+                paddingBottom: i < steps.length - 1 ? "32px" : "0",
+                borderBottom: i < steps.length - 1 ? "1px solid rgba(255,255,255,0.06)" : "none",
+                marginBottom: i < steps.length - 1 ? "32px" : "0",
+              }}
+              animate={{ opacity: isInView ? 1 : 0, x: isInView ? 0 : -20 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.2 + i * 0.08 }}
+            >
+              <div
+                style={{
+                  flexShrink: 0,
+                  width: "48px",
+                  height: "48px",
+                  borderRadius: "50%",
+                  border: `1px solid ${GOLD}40`,
+                  background: `${GOLD}0D`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <span style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.1rem", fontWeight: 600, color: GOLD, lineHeight: 1 }}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <div style={{ paddingTop: "10px" }}>
+                <p className="text-[10px] tracking-[0.4em] uppercase mb-1.5 font-light" style={{ color: GOLD, fontFamily: "var(--font-inter)", opacity: 0.7 }}>
+                  {t("step")} {i + 1}
+                </p>
+                <p className="text-sm font-light leading-relaxed" style={{ color: "rgba(255,255,255,0.65)", fontFamily: "var(--font-inter)", lineHeight: 1.8 }}>
+                  {step}.
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -420,6 +529,7 @@ function AddToCartButton({
 }) {
   const { addToCart, isLoading } = useCart();
   const [added, setAdded] = useState(false);
+  const { t } = useLanguage();
 
   const handleAdd = async () => {
     if (variantId) {
@@ -440,12 +550,12 @@ function AddToCartButton({
         {added ? (
           <motion.span key="done" className="flex items-center gap-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             <Check size={13} />
-            Added to Cart
+            {t("added_to_cart")}
           </motion.span>
         ) : (
           <motion.span key="add" className="flex items-center gap-2" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             <ShoppingBag size={13} strokeWidth={1.8} />
-            {isLoading ? "Adding…" : "Add to Cart"}
+            {isLoading ? "Adding…" : t("add_to_cart")}
           </motion.span>
         )}
       </AnimatePresence>
@@ -455,6 +565,7 @@ function AddToCartButton({
 
 function StickyPanel({ product, variantId }: { product: Product; variantId?: string }) {
   const [qty, setQty] = useState(1);
+  const { t } = useLanguage();
 
   return (
     <div
@@ -524,7 +635,7 @@ function StickyPanel({ product, variantId }: { product: Product; variantId?: str
 
       <div className="flex items-center justify-between mb-3">
         <span className="text-[10px] tracking-[0.3em] uppercase font-light" style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-inter)" }}>
-          Quantity
+          {t("quantity")}
         </span>
         <div className="flex items-center" style={{ border: "1px solid rgba(0,0,0,0.12)", borderRadius: "2px" }}>
           <button
@@ -552,7 +663,7 @@ function StickyPanel({ product, variantId }: { product: Product; variantId?: str
       <Link href="/#products" className="back-link">
         <div className="flex items-center justify-center gap-2 text-[10px] tracking-[0.3em] uppercase font-light" style={{ fontFamily: "var(--font-inter)" }}>
           <ArrowLeft size={10} />
-          Back to Products
+          {t("back_to_products")}
         </div>
       </Link>
     </div>
@@ -563,6 +674,7 @@ function MobilePanel({ product, variantId }: { product: Product; variantId?: str
   const [qty, setQty] = useState(1);
   const { addToCart, isLoading } = useCart();
   const [added, setAdded] = useState(false);
+  const { t } = useLanguage();
 
   const handleAdd = async () => {
     if (variantId) await addToCart(variantId, qty);
@@ -575,7 +687,7 @@ function MobilePanel({ product, variantId }: { product: Product; variantId?: str
       <Link href="/#products">
         <div className="flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase font-light mb-8" style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-inter)" }}>
           <ArrowLeft size={10} />
-          Back
+          {t("back")}
         </div>
       </Link>
 
@@ -617,7 +729,7 @@ function MobilePanel({ product, variantId }: { product: Product; variantId?: str
       <div className="h-px mb-5" style={{ background: "rgba(0,0,0,0.07)" }} />
 
       <div className="flex items-center justify-between mb-5">
-        <span className="text-[10px] tracking-[0.3em] uppercase font-light" style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-inter)" }}>Quantity</span>
+        <span className="text-[10px] tracking-[0.3em] uppercase font-light" style={{ color: "rgba(0,0,0,0.35)", fontFamily: "var(--font-inter)" }}>{t("quantity")}</span>
         <div className="flex items-center" style={{ border: "1px solid rgba(0,0,0,0.12)" }}>
           {([["−", () => setQty(Math.max(1, qty - 1))], [qty.toString(), null], ["+", () => setQty(qty + 1)]] as [string, (() => void) | null][]).map(([label, fn], i) => (
             <button
@@ -673,6 +785,7 @@ export default function ProductPageClient({
           <StatementSection product={product} />
           <BenefitsSection product={product} />
           <ScrollVideoSection product={product} />
+          <HowToUseSection product={product} />
           <HighlightsSection product={product} />
         </div>
 
@@ -696,6 +809,7 @@ export default function ProductPageClient({
         <StatementSection product={product} />
         <BenefitsSection product={product} />
         <ScrollVideoSection product={product} />
+        <HowToUseSection product={product} />
         <HighlightsSection product={product} />
       </div>
     </div>

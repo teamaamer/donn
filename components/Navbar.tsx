@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag, X, Menu } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+import { useLanguage, type Lang } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
@@ -137,7 +137,7 @@ export default function Navbar() {
               )}
             </motion.button>
 
-            {/* EN / HE switcher */}
+            {/* EN / HE / AR switcher */}
             <div
               className="hidden md:flex items-center"
               style={{
@@ -147,7 +147,7 @@ export default function Navbar() {
                 gap: "2px",
               }}
             >
-              {(["en", "he"] as const).map((l) => (
+              {(["en", "he", "ar"] as Lang[]).map((l) => (
                 <motion.button
                   key={l}
                   onClick={() => setLang(l)}
@@ -157,7 +157,7 @@ export default function Navbar() {
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
                     fontWeight: 600,
-                    padding: "6px 14px",
+                    padding: "6px 11px",
                     borderRadius: "100px",
                     background: lang === l ? "#C8A96A" : "transparent",
                     color: lang === l ? "#000" : "rgba(255,255,255,0.55)",
@@ -258,7 +258,7 @@ export default function Navbar() {
                 >
                   Lang
                 </span>
-                {(["en", "he"] as const).map((l) => (
+                {(["en", "he", "ar"] as Lang[]).map((l) => (
                   <button
                     key={l}
                     onClick={() => { setLang(l); setMenuOpen(false); }}
@@ -268,7 +268,7 @@ export default function Navbar() {
                       letterSpacing: "0.15em",
                       textTransform: "uppercase",
                       fontWeight: 600,
-                      padding: "6px 14px",
+                      padding: "6px 11px",
                       borderRadius: "100px",
                       background: lang === l ? "#C8A96A" : "rgba(255,255,255,0.08)",
                       color: lang === l ? "#000" : "rgba(255,255,255,0.6)",

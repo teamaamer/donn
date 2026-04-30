@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ProductGrid from "@/components/ProductGrid";
+import InstagramSection from "@/components/InstagramSection";
 import Footer from "@/components/Footer";
 import { getProducts, getAllCollections, shopifyProductToLocal } from "@/lib/shopify";
 
@@ -19,6 +20,7 @@ export default async function Home() {
       <Navbar />
       <HeroSection />
       <ProductGrid products={products} collections={collections} />
+      <InstagramSection />
       <Footer />
     </main>
   );

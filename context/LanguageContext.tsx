@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
-export type Lang = "en" | "he";
+export type Lang = "en" | "he" | "ar";
 
 const translations = {
   en: {
@@ -35,13 +35,29 @@ const translations = {
     // Product page
     add_to_cart: "Add to Cart",
     added: "Added",
+    added_to_cart: "Added to Cart",
     back: "Back",
+    back_to_products: "Back to Products",
     category: "Category",
     size: "Size",
     availability: "In Stock",
     complete_routine: "Complete Your Routine",
     you_may_like: "You May Also Like",
     view_product: "View Product",
+    quantity: "Quantity",
+    // Product page section labels
+    key_benefits: "Key Benefits",
+    why_it_works: "Why It Works",
+    how_to_use: "How To Use",
+    how_to_use_sub: "Step-by-step guide for best results",
+    product_details: "Product Details",
+    the_specs: "The Specs",
+    step: "Step",
+    // Instagram section
+    instagram_title: "Follow Our Journey",
+    instagram_handle: "@eldon_barbershop",
+    instagram_cta: "Follow on Instagram",
+    instagram_sub: "Join our community of style-conscious men",
   },
   he: {
     nav_home: "בית",
@@ -73,13 +89,83 @@ const translations = {
     // Product page
     add_to_cart: "הוסף לעגלה",
     added: "נוסף",
+    added_to_cart: "נוסף לעגלה",
     back: "חזרה",
+    back_to_products: "חזרה למוצרים",
     category: "קטגוריה",
     size: "נפח",
     availability: "במלאי",
     complete_routine: "השלם את השגרה שלך",
     you_may_like: "אולי גם תאהב",
     view_product: "צפה במוצר",
+    quantity: "כמות",
+    // Product page section labels
+    key_benefits: "יתרונות עיקריים",
+    why_it_works: "למה זה עובד",
+    how_to_use: "כיצד להשתמש",
+    how_to_use_sub: "מדריך שלב אחר שלב לתוצאות מיטביות",
+    product_details: "פרטי המוצר",
+    the_specs: "המפרט",
+    step: "שלב",
+    // Instagram section
+    instagram_title: "עקבו אחרינו",
+    instagram_handle: "@eldon_barbershop",
+    instagram_cta: "עקבו באינסטגרם",
+    instagram_sub: "הצטרפו לקהילה של גברים מודעים לסטייל",
+  },
+  ar: {
+    nav_home: "الرئيسية",
+    nav_products: "المنتجات",
+    nav_cart: "السلة",
+    hero_tag: "مستلزمات العناية الفاخرة",
+    hero_heading: "ما هو أسلوبك",
+    hero_cta: "تسوق الآن",
+    collection_label: "المجموعة",
+    collection_title: "مستلزمات العناية الفاخرة",
+    footer_copy: "جميع الحقوق محفوظة.",
+    // Categories
+    cat_Hair_Styling: "تصفيف الشعر",
+    cat_Hair_Care: "العناية بالشعر",
+    cat_Skincare: "العناية بالبشرة",
+    cat_Beard_Care: "العناية باللحية",
+    cat_Body_Care: "العناية بالجسم",
+    // Products
+    prod_clay_wax: "شمع الطين",
+    prod_iron_gel: "جل الحديد",
+    prod_gold_gum: "صمغ الذهب",
+    prod_tayger_gum: "صمغ تايغر",
+    prod_hair_oil: "زيت الشعر",
+    prod_shampoo: "شامبو",
+    prod_face_mask: "قناع الوجه",
+    prod_face_cream: "كريم الوجه",
+    prod_beard_wash: "غسيل اللحية",
+    prod_body_wash: "غسيل الجسم",
+    // Product page
+    add_to_cart: "أضف إلى السلة",
+    added: "تمت الإضافة",
+    added_to_cart: "تمت الإضافة للسلة",
+    back: "رجوع",
+    back_to_products: "العودة للمنتجات",
+    category: "الفئة",
+    size: "الحجم",
+    availability: "متوفر",
+    complete_routine: "أكمل روتينك",
+    you_may_like: "قد يعجبك أيضاً",
+    view_product: "عرض المنتج",
+    quantity: "الكمية",
+    // Product page section labels
+    key_benefits: "الفوائد الرئيسية",
+    why_it_works: "لماذا يعمل",
+    how_to_use: "كيفية الاستخدام",
+    how_to_use_sub: "دليل خطوة بخطوة لأفضل النتائج",
+    product_details: "تفاصيل المنتج",
+    the_specs: "المواصفات",
+    step: "خطوة",
+    // Instagram section
+    instagram_title: "تابع رحلتنا",
+    instagram_handle: "@eldon_barbershop",
+    instagram_cta: "تابعنا على إنستغرام",
+    instagram_sub: "انضم إلى مجتمعنا من الرجال الأنيقين",
   },
 } as const;
 
@@ -114,6 +200,7 @@ interface LanguageContextType {
   t: (key: TranslationKey) => string;
   dir: "ltr" | "rtl";
   isHe: boolean;
+  isRtl: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
@@ -130,20 +217,21 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("eldon_lang") as Lang | null;
-    if (saved === "he" || saved === "en") setLangState(saved);
+    if (saved === "he" || saved === "en" || saved === "ar") setLangState(saved);
   }, []);
 
   useEffect(() => {
-    const dir = lang === "he" ? "rtl" : "ltr";
+    const dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
     document.documentElement.dir = dir;
     document.documentElement.lang = lang;
   }, [lang]);
 
   const t = (key: TranslationKey): string => translations[lang][key] as string;
+  const isRtl = lang === "he" || lang === "ar";
 
   return (
     <LanguageContext.Provider
-      value={{ lang, setLang, t, dir: lang === "he" ? "rtl" : "ltr", isHe: lang === "he" }}
+      value={{ lang, setLang, t, dir: isRtl ? "rtl" : "ltr", isHe: lang === "he", isRtl }}
     >
       {children}
     </LanguageContext.Provider>
