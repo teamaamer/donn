@@ -17,12 +17,16 @@ import Navbar from "@/components/Navbar";
 import FrameScrubber from "@/components/FrameScrubber";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { getProductContent } from "@/lib/productContent";
 
 const NAVBAR_H = 88;
 const GOLD = "var(--gold)";
 
 function HeroSection({ product }: { product: Product }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const tagline = lc.tagline ?? product.tagline;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -104,7 +108,7 @@ function HeroSection({ product }: { product: Product }) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.9 }}
           >
-            {product.tagline}
+            {tagline}
           </motion.p>
         </motion.div>
 
@@ -128,6 +132,10 @@ function HeroSection({ product }: { product: Product }) {
 function StatementSection({ product }: { product: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-20% 0px", once: false });
+  const { lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const statement = lc.statement ?? product.statement;
+  const description = lc.description ?? product.description;
 
   return (
     <div
@@ -159,7 +167,7 @@ function StatementSection({ product }: { product: Product }) {
           animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 20 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
         >
-          "{product.statement}"
+          "{statement}"
         </motion.h2>
         <motion.p
           className="mt-8 text-sm font-light leading-relaxed"
@@ -167,7 +175,7 @@ function StatementSection({ product }: { product: Product }) {
           animate={{ opacity: isInView ? 1 : 0, y: isInView ? 0 : 14 }}
           transition={{ duration: 0.5, delay: 0.15 }}
         >
-          {product.description}
+          {description}
         </motion.p>
       </div>
     </div>
@@ -177,7 +185,9 @@ function StatementSection({ product }: { product: Product }) {
 function BenefitsSection({ product }: { product: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-15% 0px", once: true });
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const benefits = lc.benefits ?? product.benefits;
 
   return (
     <div
@@ -215,7 +225,7 @@ function BenefitsSection({ product }: { product: Product }) {
       </motion.h3>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "24px", maxWidth: "560px" }}>
-        {product.benefits.map((benefit, i) => (
+        {benefits.map((benefit, i) => (
           <motion.div
             key={benefit}
             className="flex items-start gap-5"
@@ -254,7 +264,9 @@ function ScrollVideoSection({ product }: { product: Product }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const isTextInView = useInView(textRef, { once: false });
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const usage = lc.usage ?? product.usage;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -318,7 +330,7 @@ function ScrollVideoSection({ product }: { product: Product }) {
               animate={{ opacity: isTextInView ? 1 : 0, y: isTextInView ? 0 : 20 }}
               transition={{ duration: 0.9, delay: 0.2 }}
             >
-              {product.usage}
+              {usage}
             </motion.p>
           </div>
         </div>
@@ -330,7 +342,9 @@ function ScrollVideoSection({ product }: { product: Product }) {
 function HighlightsSection({ product }: { product: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-15% 0px", once: true });
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const usage = lc.usage ?? product.usage;
 
   return (
     <div
@@ -405,7 +419,7 @@ function HighlightsSection({ product }: { product: Product }) {
             className="text-sm font-light leading-relaxed"
             style={{ color: "rgba(0,0,0,0.5)", fontFamily: "var(--font-inter)", maxWidth: "480px", lineHeight: 1.9 }}
           >
-            {product.usage}
+            {usage}
           </p>
         </motion.div>
       )}
@@ -416,9 +430,11 @@ function HighlightsSection({ product }: { product: Product }) {
 function HowToUseSection({ product }: { product: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { margin: "-10% 0px", once: true });
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const usage = lc.usage ?? product.usage;
 
-  const steps = product.usage
+  const steps = usage
     .split(/\.\s+/)
     .map((s) => s.replace(/\.$/, "").trim())
     .filter(Boolean);
@@ -565,7 +581,10 @@ function AddToCartButton({
 
 function StickyPanel({ product, variantId }: { product: Product; variantId?: string }) {
   const [qty, setQty] = useState(1);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const tagline = lc.tagline ?? product.tagline;
+  const benefits = lc.benefits ?? product.benefits;
 
   return (
     <div
@@ -601,7 +620,7 @@ function StickyPanel({ product, variantId }: { product: Product; variantId?: str
         {product.name}
       </h2>
       <p className="italic mb-3" style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-cormorant)", fontSize: "0.9rem" }}>
-        {product.tagline}
+        {tagline}
       </p>
 
       <div className="flex items-baseline gap-2 mb-3">
@@ -616,7 +635,7 @@ function StickyPanel({ product, variantId }: { product: Product; variantId?: str
       <div className="mb-3" style={{ height: "1px", background: "rgba(0,0,0,0.07)" }} />
 
       <div className="flex flex-col gap-2 mb-3">
-        {product.benefits.slice(0, 3).map((b) => (
+        {benefits.slice(0, 3).map((b) => (
           <div key={b} className="flex items-center gap-3">
             <div
               className="flex-shrink-0 flex items-center justify-center rounded-full"
@@ -674,7 +693,10 @@ function MobilePanel({ product, variantId }: { product: Product; variantId?: str
   const [qty, setQty] = useState(1);
   const { addToCart, isLoading } = useCart();
   const [added, setAdded] = useState(false);
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const lc = lang !== "en" ? getProductContent(product.id, lang) : {};
+  const tagline = lc.tagline ?? product.tagline;
+  const benefits = lc.benefits ?? product.benefits;
 
   const handleAdd = async () => {
     if (variantId) await addToCart(variantId, qty);
@@ -702,7 +724,7 @@ function MobilePanel({ product, variantId }: { product: Product; variantId?: str
         {product.name}
       </h2>
       <p className="text-sm italic mb-5" style={{ color: "rgba(0,0,0,0.4)", fontFamily: "var(--font-cormorant)" }}>
-        {product.tagline}
+        {tagline}
       </p>
 
       <div className="flex items-baseline gap-2 mb-5">
@@ -714,7 +736,7 @@ function MobilePanel({ product, variantId }: { product: Product; variantId?: str
       <div className="h-px mb-5" style={{ background: "rgba(0,0,0,0.07)" }} />
 
       <div className="flex flex-col gap-2.5 mb-6">
-        {product.benefits.slice(0, 3).map((b) => (
+        {benefits.slice(0, 3).map((b) => (
           <div key={b} className="flex items-center gap-3">
             <div className="flex-shrink-0 flex items-center justify-center rounded-full" style={{ width: "15px", height: "15px", background: `${GOLD}18`, border: `1px solid ${GOLD}55` }}>
               <Check size={7} style={{ color: GOLD }} />
